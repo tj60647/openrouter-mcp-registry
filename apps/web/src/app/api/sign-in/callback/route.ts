@@ -29,10 +29,10 @@ function back(req: NextRequest, path: string, problem?: string): NextResponse {
 
 export async function GET(req: NextRequest): Promise<NextResponse> {
   const settings = chatSignInSettings();
-  if (!isConfigured(settings)) return back(req, '/demo', 'not_set_up');
+  if (!isConfigured(settings)) return back(req, '/chat', 'not_set_up');
   const params = req.nextUrl.searchParams;
   const attempt = readSignIn(settings, cookieFrom(req.headers.get('cookie'), SIGNIN_COOKIE), params.get('state'));
-  if (!attempt) return back(req, '/demo', 'expired');
+  if (!attempt) return back(req, '/chat', 'expired');
   if (params.get('error')) return back(req, attempt.ret, 'refused');
   const code = params.get('code');
   if (!code) return back(req, attempt.ret, 'refused');

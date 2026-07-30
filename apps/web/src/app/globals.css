@@ -534,7 +534,7 @@ p { margin-bottom: 1rem; }
   nav .links::-webkit-scrollbar { display: none; }
 }
 
-/* ── Demo (app/demo/page.tsx) ────────────────────────────────────────────── */
+/* ── Registry Chat (app/chat/page.tsx) ───────────────────────────────────── */
 /* On a desktop the demo fills one screen: 6.75rem is the 44px sticky nav plus main's 2rem top
    and bottom padding. On a phone the nav and header are taller than that allows, which crushed the
    chat window to a sliver, so there the page flows and the chat window takes most of the screen. */

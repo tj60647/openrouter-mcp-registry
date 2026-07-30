@@ -82,7 +82,7 @@ export function open<T>(secret: string, purpose: string, sealed: string | undefi
 /** A page of this app to return to after signing in: a path, never a URL. */
 export function safeReturnTo(value: string | null | undefined): string {
   if (typeof value !== 'string' || !value.startsWith('/') || value.startsWith('//') || /[\\\r\n]/.test(value) || value.startsWith('/api/')) {
-    return '/demo';
+    return '/chat';
   }
   return value.slice(0, 500);
 }
