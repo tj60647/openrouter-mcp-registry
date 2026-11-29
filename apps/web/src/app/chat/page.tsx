@@ -751,7 +751,7 @@ function SignInBar({ signIn, problem, onSignOut }: { signIn: SignInState | null;
         {problem ? `${problem} ` : ''}
         The chat runs on the registry’s own account, so it is open to the people its owner has listed. Sign in to chat.
       </span>
-      <a className="btn-ghost" href="/api/sign-in/start?return=/demo" title="Sign in with WorkOS. Only addresses on the registry’s list are let in.">
+      <a className="btn-ghost" href="/api/sign-in/start?return=/chat" title="Sign in with WorkOS. Only addresses on the registry’s list are let in.">
         Sign In
       </a>
     </div>
@@ -957,7 +957,7 @@ export default function DemoPage() {
       {/* Page header */}
       <div className="demo-header">
         <div>
-          <h1>Live Demo</h1>
+          <h1>Registry Chat</h1>
           <p style={{ color: 'var(--text-muted)' }}>
             Imagine you are an AI agent whose job is to build another agent — this assistant knows
             the live model registry and can help you pick the right model, write a system prompt,

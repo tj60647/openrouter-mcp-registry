@@ -37,15 +37,15 @@ describe('lib/chatSignIn', () => {
   });
 
   it('returns only to a page of this app', () => {
-    expect(chat.safeReturnTo('/demo?x=1')).toBe('/demo?x=1');
+    expect(chat.safeReturnTo('/chat?x=1')).toBe('/chat?x=1');
     for (const bad of ['https://evil.example', '//evil.example', '/api/sign-in/out', '\\evil', null, undefined]) {
-      expect(chat.safeReturnTo(bad as string)).toBe('/demo');
+      expect(chat.safeReturnTo(bad as string)).toBe('/chat');
     }
   });
 
   it('starts at apps/mcp’s authorization endpoint with PKCE, its client id and this host’s callback', () => {
     const s = chat.chatSignInSettings() as chat.ChatSignInSettings;
-    const { location, cookie } = chat.startSignIn(s, ORIGIN, '/demo');
+    const { location, cookie } = chat.startSignIn(s, ORIGIN, '/chat');
     const url = new URL(location);
     expect(url.origin + url.pathname).toBe('https://mcp.example/api/oauth/authorize');
     expect(url.searchParams.get('client_id')).toBe('demo-public-client');
@@ -55,7 +55,7 @@ describe('lib/chatSignIn', () => {
     expect(cookie).toMatch(/HttpOnly/);
     const value = cookie.split(';')[0]!.split('=')[1]!;
     const remembered = chat.readSignIn(s, value, url.searchParams.get('state'));
-    expect(remembered?.ret).toBe('/demo');
+    expect(remembered?.ret).toBe('/chat');
     expect(chat.readSignIn(s, value, 'forged')).toBeNull();
   });
 
@@ -69,7 +69,7 @@ describe('lib/chatSignIn', () => {
 describe('/api/sign-in', () => {
   async function started() {
     const { GET } = await import('../app/api/sign-in/start/route');
-    const res = await GET(new NextRequest(`${ORIGIN}/api/sign-in/start?return=/demo`));
+    const res = await GET(new NextRequest(`${ORIGIN}/api/sign-in/start?return=/chat`));
     const state = new URL(res.headers.get('location')!).searchParams.get('state')!;
     const cookie = res.headers.get('set-cookie')!.split(';')[0]!;
     return { state, cookie };
@@ -87,7 +87,7 @@ describe('/api/sign-in', () => {
     const { GET } = await import('../app/api/sign-in/callback/route');
     const res = await GET(new NextRequest(`${ORIGIN}/api/sign-in/callback?code=abc&state=${state}`, { headers: { cookie } }));
     expect(res.status).toBe(302);
-    expect(res.headers.get('location')).toBe(`${ORIGIN}/demo`);
+    expect(res.headers.get('location')).toBe(`${ORIGIN}/chat`);
     const [url, init] = vi.mocked(fetch).mock.calls[0]!;
     expect(url).toBe('https://mcp.example/api/oauth/token');
     const form = new URLSearchParams(String((init as RequestInit).body));

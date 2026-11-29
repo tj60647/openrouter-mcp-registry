@@ -28,5 +28,5 @@ Poll readiness: `curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/` 
 ## Gotchas
 
 - Unauthenticated `POST /api/mcp` returns 401 `invalid_token` — that's correct behavior, not a broken server.
-- Avoid driving `/demo` chat or `POST /api/chat` unless needed — it spends OpenRouter credits.
+- Avoid driving Registry Chat (`/chat`) or `POST /api/chat` unless needed — it spends OpenRouter credits.
 - Dev servers run via one parallel pnpm task; stop the task (not individual node PIDs) when done.
