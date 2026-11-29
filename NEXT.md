@@ -1,6 +1,6 @@
 # Next
 
-Updated: 2026-11-28
+Updated: 2026-11-29
 
 ## Where it stands
 
@@ -15,6 +15,8 @@ The same day, sign-up was briefly closed (`OAUTH_DISABLE_REGISTRATION=true`) and
 
 On 2026-11-28 the sign-in went live (pull request #38 merged): WorkOS (A Rough Idea's Project, Production, the projectregister.thomasjmcleish.com app) with the registry's return address added, the MCP site's `WORKOS_*` and `ALLOWED_EMAILS` set, the demo registered as a public client (`MCP_OAUTH_CLIENT_ID`), and `CHAT_SESSION_SECRET` set. TJ signed in on the demo and it answered with a list of models. The Vercel sites were renamed the same day to `openrouter-registry-mcp` and `openrouter-registry-demo` (their addresses unchanged), and the shared OpenRouter key to `aroughidea-openrouter-registry-prod`.
 
+On 2026-11-29 the OpenRouter Registry got its own WorkOS application (TJ: "Give the open router registry its own workOS sign-in"), so the Project Register's WorkOS settings no longer reach it: `openrouter-registry-mcp.aroughidea.com` in A Rough Idea's Project, Production, client `client_01M8M7HNJY5EWK7A8KNVSBXVV6`, with the MCP server's callback as its one return address. TJ made its key (`aroughidea-openrouter-registry-mcp-prod`, his copy in the git-ignored `apps/mcp/.env.workos-key`); the MCP server's `WORKOS_CLIENT_ID` and `WORKOS_API_KEY` were switched together on Vercel (Production) and the MCP server republished at 18:31 UTC. Checked from outside (Registry Chat's sign-in now reaches WorkOS under the new application) and by TJ's own sign-in on Registry Chat. The MCP server's return address is off the Project Register's application, and the old shared key there, `openrouter-registry-mcp`, was expired at TJ's yes (19:05 UTC). This was done from a session in aroughidea-access; its notes are in this repository's memory folder.
+
 ## Next step
 
 The demo fitted to a phone (TJ, 2026-11-28: "The demo needs reworked for mobile"), on `claude/graphwise-pr2-review-publish-gbkfax`: TJ looks at it on his phone, then it is merged.
@@ -22,14 +24,13 @@ The demo fitted to a phone (TJ, 2026-11-28: "The demo needs reworked for mobile"
 ## After that
 
 - Split the shared OpenRouter key: `aroughidea-openrouter-registry-mcp-prod` for the MCP server, `aroughidea-openrouter-registry-demo-prod` for the demo's chat.
-- Give the registry its own WorkOS app rather than sharing the register's.
 - Pull request #36 (GitHub sign-in for `/admin`, and the demo renamed to Registry Chat) touches the demo page and needs rebasing onto this work.
 - Check the admin page's list of registered clients for service clients registered by others before 2026-11-27; they keep working until revoked.
 - Check the changelog and README still match the code.
 
 ## Blocked or waiting
 
-- The demo's answers get a default length of 4,096 tokens, and its per-message size check now works (`claude/demo-answer-length`): waiting on TJ's merge.
+- None. (The demo's default answer length of 4,096 tokens and its per-message size check, `claude/demo-answer-length`, were merged as pull request #40.)
 
 ## Open questions
 
